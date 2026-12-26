@@ -1,0 +1,1269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability Project</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #25243a;
+}
+
+header {
+  background: white;
+  padding: 25px 7%;
+  border-bottom: 1px solid #e8e8ee;
+}
+
+header h1 {
+  margin: 0;
+  color: #6653c7;
+  font-size: 25px;
+}
+
+header p { color: #777; font-size: 13px; }
+
+nav {
+  display: flex;
+  gap: 17px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+nav a {
+  color: #6653c7;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 1050px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+h2 { margin-top: 38px; font-size: 21px; }
+h3 { font-size: 16px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+}
+
+.card, .panel {
+  background: white;
+  border: 1px solid #eaeaf0;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #6653c7;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.small, .muted {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+button {
+  background: #6653c7;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover { background: #5140aa; }
+
+button.secondary {
+  background: #eeeafc;
+  color: #5140aa;
+}
+
+button.danger { background: #b94b55; }
+
+button.smallButton {
+  width: auto;
+  padding: 7px 10px;
+  font-size: 12px;
+  margin: 4px 3px 4px 0;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.bar {
+  height: 9px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 8px 0 18px;
+}
+
+.fill {
+  height: 100%;
+  background: #806cdb;
+}
+
+.entry {
+  padding: 13px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.entry:last-child { border-bottom: none; }
+
+.categoryItem {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.status {
+  color: #6653c7;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+section { scroll-margin-top: 20px; }
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 30px;
+  font-size: 12px;
+}
+
+@media(max-width: 500px) {
+  nav { gap: 12px; }
+  nav a { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PROBABILITY PROJECT.</h1>
+  <p>Human Behaviour & Clothing Pattern Research</p>
+
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#collection">Data Collection</a>
+    <a href="#analysis">Probability Analysis</a>
+    <a href="#prediction">Prediction Centre</a>
+    <a href="#history">History</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 1. DASHBOARD -->
+
+<section id="dashboard">
+<h2>Research Dashboard</h2>
+<p class="small">An overview of your clothing research.</p>
+
+<div class="cards">
+
+  <div class="card">
+    <div class="small">Total observations</div>
+    <div class="number" id="total">0</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Total predictions</div>
+    <div class="number" id="totalPredictions">0</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Upper-body accuracy</div>
+    <div class="number" id="upperAccuracy">—</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Lower-body accuracy</div>
+    <div class="number" id="lowerAccuracy">—</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Most common upper body</div>
+    <div class="number" id="commonUpper">—</div>
+  </div>
+
+  <div class="card">
+    <div class="small">Most common lower body</div>
+    <div class="number" id="commonLower">—</div>
+  </div>
+
+</div>
+
+<div class="panel">
+  <h3>Research progress</h3>
+  <div class="small" id="progress">0 observations recorded.</div>
+  <div class="bar">
+    <div class="fill" id="progressBar" style="width:0%"></div>
+  </div>
+  <p class="small">30-day experiment target.</p>
+</div>
+</section>
+
+
+<!-- 2. DATA COLLECTION -->
+
+<section id="collection">
+<h2>01. Data Collection</h2>
+<p class="small">
+Record the actual outfit observed on each research day.
+</p>
+
+<div class="panel">
+
+  <label>Observation date</label>
+  <input type="date" id="obsDate">
+
+  <div class="grid2">
+    <div>
+      <label>Upper-body clothing</label>
+      <select id="upperSelect"></select>
+
+      <label>Upper-body colour</label>
+      <input id="upperColour" placeholder="e.g. Black">
+    </div>
+
+    <div>
+      <label>Lower-body clothing</label>
+      <select id="lowerSelect"></select>
+
+      <label>Lower-body colour</label>
+      <input id="lowerColour" placeholder="e.g. Blue">
+    </div>
+  </div>
+
+  <label>Occasion</label>
+  <select id="occasion">
+    <option>Staying at home</option>
+    <option>Going out</option>
+    <option>School</option>
+    <option>Family event</option>
+    <option>Sports activity</option>
+    <option>Other</option>
+  </select>
+
+  <button onclick="addObservation()">
+    Save observation
+  </button>
+
+  <p class="small">
+    One observation represents one complete outfit for one date.
+  </p>
+</div>
+</section>
+
+
+<!-- 3. PROBABILITY ANALYSIS -->
+
+<section id="analysis">
+<h2>02. Probability Analysis</h2>
+<p class="small">
+Automatic frequency and experimental probability calculations.
+</p>
+
+<div class="grid2">
+
+  <div class="panel">
+    <h3>Upper-body probability</h3>
+    <div id="upperFrequency">
+      No observations yet.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Lower-body probability</h3>
+    <div id="lowerFrequency">
+      No observations yet.
+    </div>
+  </div>
+
+</div>
+
+<div class="panel">
+  <h3>Individual Probability Calculator</h3>
+
+  <label>Choose a clothing category</label>
+  <select id="calcGroup">
+    <option value="upperId">Upper Body</option>
+    <option value="lowerId">Lower Body</option>
+  </select>
+
+  <label>Choose clothing type</label>
+  <select id="calcCategory"></select>
+
+  <button onclick="calculateProbability()">
+    Calculate probability
+  </button>
+
+  <div class="number" id="calcAnswer">—</div>
+  <p class="small" id="calcExplanation">
+    Choose a clothing type to begin.
+  </p>
+</div>
+</section>
+
+
+<!-- 4. PREDICTION CENTRE -->
+
+<section id="prediction">
+<h2>03. Prediction Centre</h2>
+<p class="small">
+Submit your predictions before recording the actual outfit.
+</p>
+
+<div class="panel">
+
+  <label>Target observation date</label>
+  <input type="date" id="predDate">
+
+  <div class="grid2">
+    <div>
+      <label>Predict upper body</label>
+      <select id="predUpper"></select>
+    </div>
+
+    <div>
+      <label>Predict lower body</label>
+      <select id="predLower"></select>
+    </div>
+  </div>
+
+  <button onclick="addPrediction()">
+    Submit prediction
+  </button>
+
+  <p class="small">
+    Your prediction is saved separately and cannot be changed after submission.
+  </p>
+
+</div>
+
+<div class="panel">
+  <h3>Prediction Results</h3>
+  <div id="predictionHistory">
+    No predictions yet.
+  </div>
+</div>
+</section>
+
+
+<!-- 5. HISTORY -->
+
+<section id="history">
+<h2>04. History</h2>
+
+<div class="panel">
+  <h3>Actual clothing observations</h3>
+  <div id="observationHistory">
+    No observations yet.
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Research predictions</h3>
+  <div id="fullPredictionHistory">
+    No predictions yet.
+  </div>
+</div>
+
+<div class="panel">
+  <h3>Backup your research</h3>
+  <p class="small">
+    Download a copy of your observations, predictions and categories.
+  </p>
+  <button class="secondary" onclick="exportData()">
+    Download research backup
+  </button>
+</div>
+</section>
+
+
+<!-- CATEGORY MANAGEMENT -->
+
+<section id="categoryManager">
+<h2>05. Manage Clothing Categories</h2>
+<p class="small">
+Add new clothing types whenever you want. You do not need to edit the programming code.
+</p>
+
+<div class="grid2">
+
+  <div class="panel">
+    <h3>Upper Body</h3>
+    <label>New upper-body clothing</label>
+    <input id="newUpper" placeholder="e.g. Polo shirt">
+    <button onclick="addCategory('upper')">
+      + Add upper-body type
+    </button>
+    <div id="upperCategories"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Lower Body</h3>
+    <label>New lower-body clothing</label>
+    <input id="newLower" placeholder="e.g. Cargo pants">
+    <button onclick="addCategory('lower')">
+      + Add lower-body type
+    </button>
+    <div id="lowerCategories"></div>
+  </div>
+
+</div>
+
+<div class="panel">
+  <h3>Managing categories</h3>
+  <p class="small">
+    Rename a category to change its name for future records.
+    Deactivate a category to remove it from new-entry menus.
+    Historical records will retain their original labels.
+    You can reactivate a category later.
+  </p>
+</div>
+</section>
+
+</main>
+
+<footer>
+PROBABILITY PROJECT. | Personal Research Laboratory
+</footer>
+
+
+<script>
+
+// ===================================
+// 1. INITIAL CATEGORY LISTS
+// ===================================
+
+const defaultCategories = {
+  upper: [
+    "T-shirt",
+    "Hoodie",
+    "Sportswear",
+    "Traditional clothing",
+    "Long-sleeved shirt",
+    "Other"
+  ],
+  lower: [
+    "Jeans",
+    "Shorts",
+    "Trousers",
+    "Other"
+  ]
+};
+
+function makeId() {
+  return "cat-" + Date.now() + "-" +
+    Math.random().toString(36).slice(2, 8);
+}
+
+function makeDefaultCategories() {
+  const result = [];
+
+  Object.entries(defaultCategories).forEach(([group, names]) => {
+    names.forEach(name => {
+      result.push({
+        id: makeId(),
+        group,
+        name,
+        active: true
+      });
+    });
+  });
+
+  return result;
+}
+
+
+// ===================================
+// 2. LOAD AND MIGRATE SAVED DATA
+// ===================================
+
+function loadJSON(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value === null ? fallback : value;
+  } catch {
+    return fallback;
+  }
+}
+
+let categories = loadJSON(
+  "probabilityCategories",
+  null
+);
+
+let observations = loadJSON(
+  "probabilityObservations",
+  null
+);
+
+let predictions = loadJSON(
+  "probabilityPredictions",
+  null
+);
+
+if (!Array.isArray(categories)) {
+  categories = makeDefaultCategories();
+}
+
+if (!Array.isArray(observations)) {
+  observations = [];
+
+  const old = loadJSON(
+    "brotherObservations",
+    loadJSON("observations", [])
+  );
+
+  if (Array.isArray(old)) {
+    old.forEach(item => {
+      const oldName = item.category || item.event || "Legacy observation";
+
+      let cat = categories.find(
+        c => c.group === "upper" &&
+        c.name.toLowerCase() === oldName.toLowerCase()
+      );
+
+      if (!cat) {
+        cat = {
+          id: makeId(),
+          group: "upper",
+          name: oldName,
+          active: true
+        };
+        categories.push(cat);
+      }
+
+      observations.push({
+        date: item.date || "",
+        upperId: cat.id,
+        upperLabel: oldName,
+        lowerId: "",
+        lowerLabel: "Not recorded",
+        upperColour: item.colour || "",
+        lowerColour: "",
+        occasion: item.occasion || "Other",
+        createdAt: item.recordedAt || Date.now()
+      });
+    });
+  }
+}
+
+if (!Array.isArray(predictions)) {
+  predictions = [];
+
+  const old = loadJSON(
+    "brotherPredictions",
+    loadJSON("predictions", [])
+  );
+
+  if (Array.isArray(old)) {
+    old.forEach(item => {
+      const oldName = item.category || "Legacy prediction";
+
+      let cat = categories.find(
+        c => c.group === "upper" &&
+        c.name.toLowerCase() === oldName.toLowerCase()
+      );
+
+      if (!cat) {
+        cat = {
+          id: makeId(),
+          group: "upper",
+          name: oldName,
+          active: true
+        };
+        categories.push(cat);
+      }
+
+      predictions.push({
+        date: item.date || "",
+        upperId: cat.id,
+        upperLabel: oldName,
+        lowerId: "",
+        lowerLabel: "Not recorded",
+        createdAt: item.recordedAt || Date.now()
+      });
+    });
+  }
+}
+
+
+// ===================================
+// 3. SAVE DATA
+// ===================================
+
+function saveData() {
+  localStorage.setItem(
+    "probabilityCategories",
+    JSON.stringify(categories)
+  );
+
+  localStorage.setItem(
+    "probabilityObservations",
+    JSON.stringify(observations)
+  );
+
+  localStorage.setItem(
+    "probabilityPredictions",
+    JSON.stringify(predictions)
+  );
+}
+
+
+// ===================================
+// 4. DATE SETUP
+// ===================================
+
+function localDate(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+
+  return `${y}-${m}-${d}`;
+}
+
+function setDates() {
+  document.getElementById("obsDate").value =
+    localDate();
+
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  document.getElementById("predDate").value =
+    localDate(tomorrow);
+}
+
+
+// ===================================
+// 5. CATEGORY MENU MANAGEMENT
+// ===================================
+
+function getActive(group) {
+  return categories.filter(
+    c => c.group === group && c.active
+  );
+}
+
+function populateSelect(id, group) {
+  const select = document.getElementById(id);
+  const previous = select.value;
+
+  select.innerHTML = "";
+
+  getActive(group).forEach(cat => {
+    const option = document.createElement("option");
+    option.value = cat.id;
+    option.textContent = cat.name;
+    select.appendChild(option);
+  });
+
+  if (getActive(group).some(c => c.id === previous)) {
+    select.value = previous;
+  }
+}
+
+function updateMenus() {
+  populateSelect("upperSelect", "upper");
+  populateSelect("lowerSelect", "lower");
+  populateSelect("predUpper", "upper");
+  populateSelect("predLower", "lower");
+
+  updateCalculatorMenu();
+  renderCategoryManager();
+}
+
+function updateCalculatorMenu() {
+  const group = document.getElementById("calcGroup").value;
+  const select = document.getElementById("calcCategory");
+  const previous = select.value;
+
+  select.innerHTML = "";
+
+  getActive(group).forEach(cat => {
+    const option = document.createElement("option");
+    option.value = cat.id;
+    option.textContent = cat.name;
+    select.appendChild(option);
+  });
+
+  if (getActive(group).some(c => c.id === previous)) {
+    select.value = previous;
+  }
+}
+
+document.getElementById("calcGroup").addEventListener(
+  "change",
+  updateCalculatorMenu
+);
+
+
+// ===================================
+// 6. ADD OBSERVATION
+// ===================================
+
+function addObservation() {
+
+  const date = document.getElementById("obsDate").value;
+  const upperId = document.getElementById("upperSelect").value;
+  const lowerId = document.getElementById("lowerSelect").value;
+
+  const upper = categories.find(c => c.id === upperId);
+  const lower = categories.find(c => c.id === lowerId);
+
+  if (!date || !upper || !lower) {
+    alert("Please select a date and both clothing categories.");
+    return;
+  }
+
+  if (observations.some(o => o.date === date)) {
+    alert("An observation already exists for this date.");
+    return;
+  }
+
+  observations.push({
+    date,
+    upperId: upper.id,
+    upperLabel: upper.name,
+    lowerId: lower.id,
+    lowerLabel: lower.name,
+    upperColour: document.getElementById("upperColour").value.trim(),
+    lowerColour: document.getElementById("lowerColour").value.trim(),
+    occasion: document.getElementById("occasion").value,
+    createdAt: Date.now()
+  });
+
+  saveData();
+  updateWebsite();
+
+  alert("Your outfit observation has been saved!");
+}
+
+
+// ===================================
+// 7. ADD PREDICTION
+// ===================================
+
+function addPrediction() {
+
+  const date = document.getElementById("predDate").value;
+  const upperId = document.getElementById("predUpper").value;
+  const lowerId = document.getElementById("predLower").value;
+
+  const upper = categories.find(c => c.id === upperId);
+  const lower = categories.find(c => c.id === lowerId);
+
+  if (!date || !upper || !lower) {
+    alert("Please select a date and both predicted clothing types.");
+    return;
+  }
+
+  if (observations.some(o => o.date === date)) {
+    alert("This date already has an observation. Predictions must come first.");
+    return;
+  }
+
+  if (predictions.some(p => p.date === date)) {
+    alert("A prediction already exists for this date.");
+    return;
+  }
+
+  predictions.push({
+    date,
+    upperId: upper.id,
+    upperLabel: upper.name,
+    lowerId: lower.id,
+    lowerLabel: lower.name,
+    createdAt: Date.now()
+  });
+
+  saveData();
+  updateWebsite();
+
+  alert("Your prediction has been submitted!");
+}
+
+
+// ===================================
+// 8. FREQUENCY AND PROBABILITY
+// ===================================
+
+function renderFrequency(elementId, field) {
+
+  const element = document.getElementById(elementId);
+  element.innerHTML = "";
+
+  if (observations.length === 0) {
+    element.textContent = "No observations recorded yet.";
+    return;
+  }
+
+  const counts = {};
+
+  observations.forEach(item => {
+    const label = item[field] || "Not recorded";
+    counts[label] = (counts[label] || 0) + 1;
+  });
+
+  Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([name, count]) => {
+
+      const percentage =
+        count / observations.length * 100;
+
+      const title = document.createElement("div");
+      title.textContent =
+        `${name}: ${count} / ${observations.length} (${percentage.toFixed(1)}%)`;
+
+      const bar = document.createElement("div");
+      bar.className = "bar";
+
+      const fill = document.createElement("div");
+      fill.className = "fill";
+      fill.style.width = percentage + "%";
+
+      bar.appendChild(fill);
+      element.appendChild(title);
+      element.appendChild(bar);
+    });
+}
+
+
+// ===================================
+// 9. INDIVIDUAL CALCULATOR
+// ===================================
+
+function calculateProbability() {
+
+  const field = document.getElementById("calcGroup").value;
+  const id = document.getElementById("calcCategory").value;
+
+  const selected = categories.find(c => c.id === id);
+
+  if (!selected || observations.length === 0) {
+    document.getElementById("calcAnswer").textContent = "—";
+    document.getElementById("calcExplanation").textContent =
+      "Record observations and select a category first.";
+    return;
+  }
+
+  const matching = observations.filter(
+    o => o[field] === id
+  ).length;
+
+  const total = observations.filter(
+    o => Boolean(o[field])
+  ).length;
+
+  const probability = matching / total * 100;
+
+  document.getElementById("calcAnswer").textContent =
+    probability.toFixed(2) + "%";
+
+  document.getElementById("calcExplanation").textContent =
+    `${matching} out of ${total} recorded observations were ${selected.name}.`;
+}
+
+
+// ===================================
+// 10. PREDICTION RESULTS
+// ===================================
+
+function validPrediction(pred) {
+  const actual = observations.find(
+    o => o.date === pred.date
+  );
+
+  return actual && pred.createdAt < actual.createdAt
+    ? actual
+    : null;
+}
+
+function renderPredictions() {
+
+  const element = document.getElementById("predictionHistory");
+  const full = document.getElementById("fullPredictionHistory");
+
+  element.innerHTML = "";
+  full.innerHTML = "";
+
+  if (predictions.length === 0) {
+    element.textContent = "No predictions submitted yet.";
+    full.textContent = "No predictions submitted yet.";
+    return;
+  }
+
+  predictions.slice().sort(
+    (a, b) => b.date.localeCompare(a.date)
+  ).forEach(pred => {
+
+    const actual = validPrediction(pred);
+
+    let resultText = "Awaiting actual observation.";
+
+    if (actual) {
+      const upperCorrect = pred.upperId === actual.upperId;
+      const lowerCorrect = pred.lowerId === actual.lowerId;
+
+      resultText =
+        `Upper: ${upperCorrect ? "CORRECT" : "INCORRECT"} | ` +
+        `Lower: ${lowerCorrect ? "CORRECT" : "INCORRECT"}`;
+    }
+
+    const text =
+      `${pred.date} | Predicted: ${pred.upperLabel} + ${pred.lowerLabel} | ${resultText}`;
+
+    const row = document.createElement("div");
+    row.className = "entry";
+    row.textContent = text;
+
+    element.appendChild(row.cloneNode(true));
+    full.appendChild(row);
+  });
+}
+
+
+// ===================================
+// 11. OBSERVATION HISTORY
+// ===================================
+
+function renderObservationHistory() {
+
+  const element = document.getElementById("observationHistory");
+  element.innerHTML = "";
+
+  if (observations.length === 0) {
+    element.textContent = "No observations recorded yet.";
+    return;
+  }
+
+  observations.slice().sort(
+    (a, b) => b.date.localeCompare(a.date)
+  ).forEach(item => {
+
+    const row = document.createElement("div");
+    row.className = "entry";
+
+    row.textContent =
+      `${item.date} | Upper: ${item.upperLabel} (${item.upperColour || "Colour not recorded"}) | ` +
+      `Lower: ${item.lowerLabel} (${item.lowerColour || "Colour not recorded"}) | ` +
+      `Occasion: ${item.occasion || "Not recorded"}`;
+
+    element.appendChild(row);
+  });
+}
+
+
+// ===================================
+// 12. DASHBOARD
+// ===================================
+
+function getAccuracy(field) {
+
+  const valid = predictions
+    .map(pred => ({
+      pred,
+      actual: validPrediction(pred)
+    }))
+    .filter(item => item.actual);
+
+  if (valid.length === 0) return "—";
+
+  const correct = valid.filter(
+    item => item.pred[field] === item.actual[field]
+  ).length;
+
+  return (correct / valid.length * 100).toFixed(1) + "%";
+}
+
+function mostCommon(field) {
+
+  const counts = {};
+
+  observations.forEach(item => {
+    const name = item[field];
+
+    if (name) {
+      counts[name] = (counts[name] || 0) + 1;
+    }
+  });
+
+  const sorted = Object.entries(counts).sort(
+    (a, b) => b[1] - a[1]
+  );
+
+  return sorted.length ? sorted[0][0] : "—";
+}
+
+function updateDashboard() {
+
+  document.getElementById("total").textContent =
+    observations.length;
+
+  document.getElementById("totalPredictions").textContent =
+    predictions.length;
+
+  document.getElementById("upperAccuracy").textContent =
+    getAccuracy("upperId");
+
+  document.getElementById("lowerAccuracy").textContent =
+    getAccuracy("lowerId");
+
+  document.getElementById("commonUpper").textContent =
+    mostCommon("upperLabel");
+
+  document.getElementById("commonLower").textContent =
+    mostCommon("lowerLabel");
+
+  const progress = Math.min(
+    observations.length / 30 * 100,
+    100
+  );
+
+  document.getElementById("progress").textContent =
+    `${observations.length} of 30 observation days recorded.`;
+
+  document.getElementById("progressBar").style.width =
+    progress + "%";
+}
+
+
+// ===================================
+// 13. CATEGORY MANAGER
+// ===================================
+
+function addCategory(group) {
+
+  const input = document.getElementById(
+    group === "upper" ? "newUpper" : "newLower"
+  );
+
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Please enter a clothing name.");
+    return;
+  }
+
+  const exists = categories.some(
+    c => c.group === group &&
+    c.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if (exists) {
+    alert("This category name already exists in this group.");
+    return;
+  }
+
+  categories.push({
+    id: makeId(),
+    group,
+    name,
+    active: true
+  });
+
+  input.value = "";
+
+  saveData();
+  updateMenus();
+  updateWebsite();
+
+  alert("New clothing category added!");
+}
+
+
+function renameCategory(id) {
+
+  const cat = categories.find(c => c.id === id);
+  if (!cat) return;
+
+  const newName = prompt(
+    "Enter the new clothing name:",
+    cat.name
+  );
+
+  if (!newName || !newName.trim()) return;
+
+  const clean = newName.trim();
+
+  const duplicate = categories.some(
+    c => c.id !== id &&
+    c.group === cat.group &&
+    c.name.toLowerCase() === clean.toLowerCase()
+  );
+
+  if (duplicate) {
+    alert("That category name already exists.");
+    return;
+  }
+
+  cat.name = clean;
+
+  saveData();
+  updateMenus();
+  updateWebsite();
+}
+
+
+function toggleCategory(id) {
+
+  const cat = categories.find(c => c.id === id);
+  if (!cat) return;
+
+  cat.active = !cat.active;
+
+  saveData();
+  updateMenus();
+  updateWebsite();
+}
+
+
+function renderCategoryManager() {
+
+  ["upper", "lower"].forEach(group => {
+
+    const target = document.getElementById(
+      group === "upper" ? "upperCategories" : "lowerCategories"
+    );
+
+    target.innerHTML = "";
+
+    categories.filter(c => c.group === group).forEach(cat => {
+
+      const row = document.createElement("div");
+      row.className = "categoryItem";
+
+      const name = document.createElement("strong");
+      name.textContent = cat.name;
+
+      const status = document.createElement("span");
+      status.className = "status";
+      status.textContent = cat.active ? " ACTIVE" : " INACTIVE";
+
+      const rename = document.createElement("button");
+      rename.className = "smallButton secondary";
+      rename.textContent = "Rename";
+      rename.onclick = () => renameCategory(cat.id);
+
+      const toggle = document.createElement("button");
+      toggle.className = "smallButton " +
+        (cat.active ? "danger" : "secondary");
+      toggle.textContent = cat.active ? "Deactivate" : "Reactivate";
+      toggle.onclick = () => toggleCategory(cat.id);
+
+      row.appendChild(name);
+      row.appendChild(status);
+      row.appendChild(document.createElement("br"));
+      row.appendChild(rename);
+      row.appendChild(toggle);
+
+      target.appendChild(row);
+    });
+  });
+}
+
+
+// ===================================
+// 14. DOWNLOAD RESEARCH BACKUP
+// ===================================
+
+function exportData() {
+
+  const backup = {
+    project: "Probability Project",
+    exportedAt: new Date().toISOString(),
+    categories,
+    observations,
+    predictions
+  };
+
+  const file = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "probability-project-backup.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+
+// ===================================
+// 15. REFRESH EVERYTHING
+// ===================================
+
+function updateWebsite() {
+  saveData();
+  updateDashboard();
+  renderFrequency("upperFrequency", "upperLabel");
+  renderFrequency("lowerFrequency", "lowerLabel");
+  renderPredictions();
+  renderObservationHistory();
+  renderCategoryManager();
+  updateCalculatorMenu();
+}
+
+
+// ===================================
+// 16. START
+// ===================================
+
+setDates();
+updateMenus();
+updateWebsite();
+
+</script>
+
+</body>
+</html>
